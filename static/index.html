@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebShield — Pendeteksi Trojan, Malware &amp; Keamanan Website</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1>WebShield</h1>
+          <p class="tagline">Deteksi Trojan, Ransomware, Phishing, Adware &amp; Ancaman Website Sebelum Anda Membukanya</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btnSettings" class="btn-ghost" type="button" title="Pengaturan API VirusTotal">
+          ⚙ Pengaturan API
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Scanner Box -->
+    <section class="scanner-card">
+      <div class="scanner-header">
+        <h2>Tempel Alamat Website yang Akan Anda Jelajahi</h2>
+        <p>
+          WebShield memindai segala jenis website secara pasif (tanpa membuka situs atau menjalankan skrip) untuk mendeteksi
+          <strong>Trojan</strong>, <strong>Ransomware</strong>, <strong>Phishing</strong>, file palsu (<code>.pdf.exe</code> / <code>.apk</code>),
+          <strong>Malvertising/Adware</strong>, <strong>Cryptojacking</strong>, SSL bermasalah, dan database malware global.
+        </p>
+      </div>
+
+      <form id="scanForm" class="scan-form" autocomplete="off">
+        <div class="input-wrap">
+          <input
+            id="urlInput"
+            type="text"
+            placeholder="Tempel URL website di sini... contoh: https://contoh-website.com"
+            aria-label="Alamat Website"
+            required
+          />
+          <button id="btnPaste" type="button" class="btn-inline" title="Tempel dari Clipboard">
+            📋 Tempel
+          </button>
+        </div>
+        <button id="btnScan" type="submit" class="btn-primary">
+          <span class="btn-text">Periksa Keamanan</span>
+          <span class="spinner hidden" aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <div class="scan-options">
+        <label class="checkbox-label">
+          <input id="chkDeepScan" type="checkbox" checked />
+          <span>Pemeriksaan Mendalam (DNS, SSL, Redirect, Skrip HTML &amp; Database URLhaus)</span>
+        </label>
+        <div class="quick-tests">
+          <span class="quick-label">Coba simulasi:</span>
+          <button type="button" class="pill-test safe" data-url="https://www.google.com">Situs Resmi Aman</button>
+          <button type="button" class="pill-test warn" data-url="https://bit.ly/promo-cek">Tautan Pendek</button>
+          <button type="button" class="pill-test danger" data-url="http://free-office-crack-activator.xyz/setup.exe">Crack / Trojan .exe</button>
+          <button type="button" class="pill-test danger" data-url="http://klikbca-verifikasi.top/tagihan_2026.pdf.exe">Phishing &amp; Fake PDF</button>
+        </div>
+      </div>
+
+      <div id="errorBanner" class="error-banner hidden" role="alert"></div>
+    </section>
+
+    <!-- Result Section -->
+    <section id="resultSection" class="result-section hidden" aria-live="polite">
+      <!-- Verdict Card -->
+      <div id="verdictCard" class="verdict-card">
+        <div class="verdict-left">
+          <div id="verdictBadge" class="verdict-badge">AMAN</div>
+          <h3 id="verdictTitle">-</h3>
+          <p id="verdictSummary">-</p>
+          <div class="meta-row">
+            <span><strong>URL:</strong> <code id="resUrl">-</code></span>
+            <span><strong>Waktu Cek:</strong> <span id="resTime">-</span></span>
+          </div>
+          <div id="trustedTag" class="trusted-tag hidden"></div>
+        </div>
+        <div class="verdict-right">
+          <div class="score-ring" id="scoreRing">
+            <span id="scoreValue" class="score-number">0</span>
+            <span class="score-label">Skor Risiko</span>
+          </div>
+          <div class="verdict-cta">
+            <a id="btnOpenSafe" class="btn-open hidden" href="#" target="_blank" rel="noopener noreferrer">
+              Buka Situs ↗
+            </a>
+            <div id="dangerBlockNote" class="danger-note hidden">
+              🚫 Tautan diblokir demi keamanan
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Threat Findings List -->
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Rincian Potensi Malware, Jenis Ancaman &amp; Risiko</h3>
+          <span id="threatCountBadge" class="count-badge">0 Temuan</span>
+        </div>
+        <div id="findingsList" class="findings-list"></div>
+      </div>
+
+      <!-- Technical Inspection Grid -->
+      <div class="tech-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Informasi Teknis &amp; Sertifikat SSL</h3>
+          </div>
+          <dl id="techDetails" class="tech-dl"></dl>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Keamanan Header &amp; Reputasi Global</h3>
+          </div>
+          <dl id="intelDetails" class="tech-dl"></dl>
+        </div>
+      </div>
+
+      <!-- General Cybersecurity Tips -->
+      <div class="panel alternatives-panel">
+        <div class="panel-header">
+          <h3>🛡 Panduan Cepat Menghindari Trojan &amp; Malware di Website</h3>
+        </div>
+        <div id="tipsGrid" class="alt-grid"></div>
+      </div>
+    </section>
+
+    <!-- History Section -->
+    <section class="panel history-panel">
+      <div class="panel-header">
+        <h3>Riwayat Pemeriksaan Terakhir</h3>
+        <button id="btnClearHistory" type="button" class="btn-ghost-sm">Hapus Riwayat</button>
+      </div>
+      <div id="historyList" class="history-list">
+        <p class="empty-muted">Belum ada website yang diperiksa.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Settings Modal (VirusTotal Optional API Key) -->
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">Pengaturan Tambahan (Opsional)</h3>
+        <button id="btnCloseModal" type="button" class="btn-close" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>
+          Tanpa API Key pun, <strong>WebShield</strong> sudah memeriksa Trojan, Fake File, Phishing/Typosquatting, Situs Crack, SSL, Skrip HTML berbahaya, dan database malware <strong>URLhaus</strong>.
+        </p>
+        <p class="muted">
+          Jika ingin menambahkan pemeriksaan silang ke 70+ mesin antivirus di <strong>VirusTotal</strong>, masukkan API Key gratis dari
+          <a href="https://www.virustotal.com/gui/join-us" target="_blank" rel="noopener noreferrer">virustotal.com</a>.
+          API Key hanya disimpan secara lokal di browser Anda.
+        </p>
+        <label class="field-label" for="vtApiKeyInput">VirusTotal API Key (Opsional)</label>
+        <input id="vtApiKeyInput" type="password" placeholder="Masukkan VirusTotal API Key..." />
+      </div>
+      <div class="modal-footer">
+        <button id="btnSaveSettings" type="button" class="btn-primary">Simpan Pengaturan</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>WebShield — Aplikasi Pemindai Keamanan &amp; Malware Website Lokal. Selalu aktifkan Windows Defender dan periksa ekstensi file sebelum membuka unduhan.</p>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
