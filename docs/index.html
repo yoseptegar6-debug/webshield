@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio Proyek — WebShield | Yosep Tegar Ireoko</title>
+  <style>
+    :root {
+      --bg: #070d1a;
+      --card: #101a2e;
+      --card-2: #15233d;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --safe: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .bg-mesh {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.10), transparent 34%),
+        radial-gradient(circle at 50% 90%, rgba(239, 68, 68, 0.07), transparent 40%);
+      pointer-events: none;
+      z-index: -1;
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+    nav {
+      border-bottom: 1px solid var(--border);
+      background: rgba(7, 13, 26, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.3px;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0284c7, #10b981);
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
+    .btn-primary { background: linear-gradient(135deg, #0ea5e9, #0284c7); color: #fff; }
+    .btn-outline { background: rgba(148, 163, 184, 0.08); color: var(--text); border: 1px solid var(--border); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 42px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #7dd3fc;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      line-height: 1.18;
+      letter-spacing: -0.5px;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, #38bdf8, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .hero-cta {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 34px 0;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #38bdf8;
+    }
+    .stat-lbl {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Sections */
+    section.block {
+      margin: 36px 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    section.block h2 {
+      margin: 0 0 12px;
+      font-size: 1.4rem;
+    }
+    section.block > p {
+      margin: 0 0 18px;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .feature-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .feature-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+      color: #e2e8f0;
+    }
+    .feature-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .tag {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.24);
+    }
+
+    /* Demo Verdict Preview */
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .preview-card {
+      background: var(--card-2);
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid var(--border);
+    }
+    .preview-card.safe { border-top: 3px solid var(--safe); }
+    .preview-card.warn { border-top: 3px solid var(--warn); }
+    .preview-card.danger { border-top: 3px solid var(--danger); }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .badge.safe { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .badge.warn { background: rgba(245,158,11,0.2); color: #fcd34d; }
+    .badge.danger { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .preview-card code {
+      display: block;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+      word-break: break-all;
+    }
+    .preview-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-top: 40px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    @media (max-width: 780px) {
+      .stats, .grid-2, .preview-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-mesh"></div>
+
+  <nav>
+    <div class="container nav-inner">
+      <a class="logo" href="#">
+        <span class="logo-badge">🛡</span>
+        <span>WebShield Portfolio</span>
+      </a>
+      <div class="nav-links">
+        <a class="btn btn-outline" href="https://github.com/yoseptegar6-debug/webshield" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        <a class="btn btn-primary" href="https://github.com/yoseptegar6-debug/webshield/releases/latest" target="_blank" rel="noopener noreferrer">⬇ Unduh WebShield.exe</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Cybersecurity Tooling • Windows Standalone App</span>
+      <h1><span>WebShield</span> — Pendeteksi Trojan, Malware &amp; Ancaman Website</h1>
+      <p>
+        Aplikasi pemindai URL lokal berbasis web &amp; Windows (<code>.exe</code>) yang dirancang untuk membantu pengguna memeriksa keamanan suatu website sebelum dikunjungi—mendeteksi Trojan, Ransomware, Phishing, Adware, Situs Crack, dan Skrip Berbahaya secara pasif tanpa mengeksekusi kode.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://github.com/yoseptegar6-debug/webshield/releases/latest" target="_blank" rel="noopener noreferrer">⬇ Unduh WebShield.exe (Windows)</a>
+        <a class="btn btn-outline" href="https://github.com/yoseptegar6-debug/webshield" target="_blank" rel="noopener noreferrer">Lihat Kode Sumber di GitHub ↗</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-val">4 Lapis</div>
+          <div class="stat-lbl">Analisis Keamanan URL</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">0 Deps</div>
+          <div class="stat-lbl">Murni Python Stdlib</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">8,86 MB</div>
+          <div class="stat-lbl">Standalone Windows .exe</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">100% Pasif</div>
+          <div class="stat-lbl">Tanpa Eksekusi Skrip/File</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Latar Belakang &amp; Tujuan Proyek</h2>
+      <p>
+        Berawal dari kasus nyata infeksi virus/malware pada komputer akibat mengunduh dokumen dan mencari referensi gratis di internet, <strong>WebShield</strong> dibangun sebagai perisai preventif yang mudah dipakai siapa saja: cukup tempel alamat website sebelum dibuka, dan aplikasi akan langsung memberikan keputusan keamanan beserta penjelasan risiko tiap ancaman dalam bahasa Indonesia.
+      </p>
+      <div class="preview-grid">
+        <div class="preview-card safe">
+          <span class="badge safe">AMAN • Skor 0</span>
+          <code>https://www.google.com</code>
+          <p>Domain resmi terverifikasi dengan sertifikat SSL valid dan tanpa indikasi skrip berbahaya.</p>
+        </div>
+        <div class="preview-card warn">
+          <span class="badge warn">WASPADA • Skor 25</span>
+          <code>https://bit.ly/promo-cek</code>
+          <p>Tautan dipersingkat menyembunyikan tujuan asli; menampilkan rantai pengalihan sebelum dibuka.</p>
+        </div>
+        <div class="preview-card danger">
+          <span class="badge danger">BERBAHAYA • Skor 100</span>
+          <code>http://klikbca-verifikasi.top/tagihan.pdf.exe</code>
+          <p>Terdeteksi Trojan penyamaran ekstensi ganda (.pdf.exe), Phishing tiruan domain bank, dan koneksi HTTP tidak terenkripsi.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Arsitektur Deteksi 4 Lapis</h2>
+      <div class="grid-2">
+        <div class="feature-card">
+          <h3>1. Heuristik URL &amp; Pola Malware</h3>
+          <p>Mendeteksi file eksekusi berbahaya (<code>.exe</code>, <code>.msi</code>, <code>.scr</code>, <code>.ps1</code>, <code>.iso</code>, <code>.apk</code>), ekstensi ganda (<code>.pdf.exe</code>), <em>Typosquatting</em> situs bank/e-commerce/jurnal, situs crack/piracy, TLD berisiko tinggi, dan <em>Punycode</em>.</p>
+        </div>
+        <div class="feature-card">
+          <h3>2. Inspeksi DNS, SSL/TLS &amp; Redirect</h3>
+          <p>Memverifikasi sertifikat SSL secara langsung, memeriksa header keamanan HTTP (HSTS, CSP, X-Frame-Options), serta melacak rantai pengalihan lintas domain secara otomatis.</p>
+        </div>
+        <div class="feature-card">
+          <h3>3. Pemindai HTML Pasif (Read-Only)</h3>
+          <p>Menganalisis kode HTML mentah tanpa menjalankan JavaScript untuk menangkap skrip <em>Malvertising/pop-under</em>, <em>iframe</em> tersembunyi (<em>Clickjacking</em>), skrip terobfuskasi, pola PowerShell/ActiveX, spam notifikasi browser, dan <em>Cryptojacking</em>.</p>
+        </div>
+        <div class="feature-card">
+          <h3>4. Threat Intelligence Global</h3>
+          <p>Terhubung langsung dengan database malware publik <strong>URLhaus (abuse.ch)</strong> dan mendukung integrasi opsional <strong>VirusTotal API v3</strong> untuk pemeriksaan silang 70+ mesin antivirus internasional.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Teknologi yang Digunakan</h2>
+      <div class="tag-list">
+        <span class="tag">Python 3.12</span>
+        <span class="tag">ThreadingHTTPServer</span>
+        <span class="tag">SSL / Socket / HTMLParser</span>
+        <span class="tag">HTML5 &amp; CSS3 Modern UI</span>
+        <span class="tag">Vanilla JavaScript (ES6+)</span>
+        <span class="tag">PyInstaller (.exe Standalone)</span>
+        <span class="tag">URLhaus API (abuse.ch)</span>
+        <span class="tag">VirusTotal API v3</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Dibuat oleh <strong>Yosep Tegar Ireoko</strong> • <a href="https://github.com/yoseptegar6-debug" target="_blank" rel="noopener noreferrer">@yoseptegar6-debug</a></p>
+    </div>
+  </footer>
+</body>
+</html>
